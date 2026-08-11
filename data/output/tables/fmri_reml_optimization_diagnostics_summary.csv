@@ -1,0 +1,3 @@
+measure,n_starts,n_converged,minimum_objective,maximum_objective,objective_range
+preSMA_mean_effect_size,4,4,-28.43567091593055,-28.43566657262638,4.343304169651674e-06
+rIFG_mean_effect_size,4,4,-55.68690789714667,-55.68690469623174,3.200914925116649e-06

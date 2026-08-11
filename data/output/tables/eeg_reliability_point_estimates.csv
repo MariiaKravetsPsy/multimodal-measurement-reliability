@@ -1,0 +1,3 @@
+modality,measure,n_observations,n_participants,minimum_runs_per_participant,maximum_runs_per_participant,target_runs,between_subject_variance,residual_variance,single_run_reliability,three_run_reliability,boundary_solution,selected_start_number,selected_reml_objective,n_converged_starts,maximum_converged_objective_difference
+EEG,N2_NoGo_minus_Go,83,28,2,3,3,7.380532248050348e-13,2.254989142730278e-12,0.24658963495154299,0.4954320755488678,False,2,116.30411622689265,4,2.7000623958883807e-13
+EEG,P3_NoGo_minus_Go,83,28,2,3,3,5.937271445240051e-13,9.52301287190025e-13,0.38403378123244447,0.6516161306025953,False,1,113.1622717798403,4,1.1368683772161603e-13

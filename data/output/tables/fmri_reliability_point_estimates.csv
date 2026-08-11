@@ -1,0 +1,3 @@
+modality,measure,n_observations,n_participants,minimum_runs_per_participant,maximum_runs_per_participant,between_subject_variance,residual_variance,single_run_reliability,two_run_reliability,three_run_reliability,boundary_solution,selected_start_number,selected_reml_objective,n_converged_starts,maximum_converged_objective_difference
+fMRI,preSMA_mean_effect_size,83,28,2,3,1.0000000000000031e-10,0.025393250496435437,3.938054311724776e-09,7.876108592433008e-09,1.18141628421247e-08,True,4,-28.43567091593055,4,4.343304169651674e-06
+fMRI,rIFG_mean_effect_size,83,28,2,3,1.0000227332957518e-10,0.012848212220027065,7.783360894003877e-09,1.556672166684634e-08,2.3350082318527395e-08,True,4,-55.68690789714667,4,3.200914925116649e-06

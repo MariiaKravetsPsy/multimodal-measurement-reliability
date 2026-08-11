@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+
+message: >
+  If you use this repository or build upon its analytical workflow,
+  please cite it using the metadata below.
+
+title: >
+  Measurement Reliability and the Interpretation of Cross-Modal Associations
+  in Simultaneous Behavioral–EEG–fMRI Data
+
+type: software
+
+version: 1.0.0
+
+authors:
+  - family-names: Kravets
+    given-names: Mariia
+    orcid: "https://orcid.org/0009-0008-0778-7287"
+
+abstract: >
+  A fully reproducible open-science repository for evaluating how
+  measurement reliability shapes the interpretation of cross-modal
+  associations in simultaneous behavioral–EEG–fMRI data. The repository
+  separates group-level experimental effects, measurement reliability,
+  and cross-modal associations into a unified analytical framework and
+  provides validated analytical inputs, reproducible Jupyter notebooks,
+  publication-ready figures, machine-readable statistical outputs,
+  quality-control reports, and metadata supporting transparent and
+  reproducible multimodal data analysis.
+
+keywords:
+  - behavioral neuroscience
+  - cognitive neuroscience
+  - EEG
+  - fMRI
+  - multimodal neuroimaging
+  - measurement reliability
+  - individual differences
+  - cross-modal associations
+  - reproducible research
+  - open science
+
+license: MIT
+
+repository-code: "https://github.com/MariiaKravetsPsy/multimodal-measurement-reliability"
