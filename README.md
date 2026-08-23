@@ -1,69 +1,75 @@
-# Measurement Reliability and the Interpretation of Cross-Modal Associations in Simultaneous Behavioral--EEG--fMRI Data
+# Measurement Heterogeneity Across Behavioral, ERP, and Task-fMRI Measures
 
-*A fully reproducible open-science repository for evaluating how
-measurement reliability shapes the interpretation of cross-modal
-associations in simultaneous behavioral--EEG--fMRI data.*
+*Reproducible analysis accompanying the manuscript "Measurement
+Heterogeneity Across Behavioral, ERP, and Task-fMRI Measures:
+Implications for Multimodal Individual-Differences Research."*
 
   ----------------------------- --------------------------------------------------------
   **Dataset**                   OpenNeuro gradCPT (simultaneous behavioral--EEG--fMRI)
+  **Dataset version**           ds006040, version 1.0.2
   **Final analytical sample**   28 participants
-  **Modalities**                Behavior • EEG • fMRI
+  **Modalities**                Behavior • EEG/ERP • task-fMRI
   **Platform**                  Python • Jupyter Notebooks
   **License**                   MIT
   ----------------------------- --------------------------------------------------------
 
 ## Overview
 
-This repository contains a fully reproducible statistical analysis of a
-simultaneous behavioral--EEG--fMRI dataset acquired during the gradual
-Continuous Performance Task (gradCPT). Rather than focusing solely on
-whether behavioral, electrophysiological, and functional MRI measures
-are correlated, the project addresses a broader methodological question:
+This repository contains the reproducible statistical workflow for a
+measurement-focused secondary analysis of a repeated multimodal Go/NoGo
+dataset. Behavioral, EEG, and fMRI measures were obtained from the same
+participants performing the same task across three runs.
 
-> **Can cross-modal associations be meaningfully interpreted if the
-> measurements themselves differ in their ability to preserve stable
-> individual differences?**
+The analysis addresses three distinct but complementary questions:
 
-The analytical framework separates three complementary components of
-multimodal inference---group-level experimental effects, measurement
-reliability, and cross-modal associations---and evaluates each
-independently before integrating their results. This approach
-demonstrates that reliable group effects do not necessarily imply
-reliable individual-difference measures, and that cross-modal
-associations should be interpreted in the context of empirical
-measurement reliability.
+1.  Are experimental effects detectable at the group level?
+2.  Do the evaluated measures preserve stable between-participant
+    differences across repeated runs?
+3.  Do participant-level differences covary across behavioral, ERP, and
+    task-fMRI measures?
 
-The repository provides the complete inferential workflow, including
-validated analytical inputs, reproducible Jupyter notebooks,
-publication-ready figures, machine-readable result tables,
-quality-control reports, and metadata.
+Primary reliability is estimated for behavioral, EEG, and fMRI measures
+using a **common restricted maximum-likelihood (REML) variance-component
+framework**, with participant random intercepts and categorical run
+fixed effects. The workflow estimates single-run and model-implied
+three-run-average reliability and evaluates uncertainty and robustness
+using 2,000 participant-level bootstrap resamples, leave-one-subject-out
+analyses, and convergence/boundary diagnostics. Behavioral
+absolute-agreement ICC(A,1) and ICC(A,3) are retained only as
+complementary conventional estimates.
+
+Cross-modal associations are evaluated using participant-level averages
+and Spearman rank correlations with participant-level bootstrap
+confidence intervals and Benjamini--Hochberg FDR correction.
+Measurement-error sensitivity analyses use the harmonized model-implied
+three-run-average REML reliability estimates.
 
 ## Dataset
 
-The analyses are based on a publicly available simultaneous
-behavioral--EEG--fMRI dataset acquired during the gradual Continuous
-Performance Task (gradCPT). The source dataset is **OpenNeuro ds006040, version 1.0.2** (DOI: `10.18112/openneuro.ds006040.v1.0.2`).
+The source dataset is the publicly available **OpenNeuro ds006040,
+version 1.0.2**:
 
-The **final analytical sample** included **28 participants** with
-repeated measurements across three task runs.
+`10.18112/openneuro.ds006040.v1.0.2`
 
-The repository integrates:
+The final analytical sample comprised **28 participants**. Behavioral
+data were available for all three runs (**84 participant-run
+observations**). EEG and fMRI each comprised **83 usable participant-run
+observations across 28 participants**, with one participant contributing
+two rather than three valid runs in each modality.
 
--   Behavioral measures (accuracy, reaction time, and signal-detection
-    indices);
--   EEG participant-level NoGo--Go ERP measures (N2 and P3);
--   fMRI participant-level NoGo--Go effect-size estimates for preSMA and
-    the right inferior frontal gyrus (rIFG).
+The evaluated measures were:
 
-The workflow begins from validated analytical inputs rather than raw
-preprocessing outputs, allowing the complete statistical analysis to be
-reproduced while keeping the repository focused on inferential analyses.
+-   **Behavior:** overall accuracy, mean Go-trial reaction time, and d′.
+-   **ERP:** N2 NoGo--Go difference amplitude at Fz (200--350 ms) and P3
+    NoGo--Go difference amplitude at Pz (350--600 ms).
+-   **Task-fMRI:** NoGo--Go contrast-effect estimates from independently
+    defined preSMA and right inferior frontal gyrus (rIFG) ROIs.
+
+The repository begins from validated analytical inputs rather than raw
+preprocessing outputs and is intended to reproduce the statistical
+analyses reported in the manuscript.
 
 ## Repository Structure
-
-The repository separates analytical code, validated inputs, generated
-outputs, figures, and project metadata to support transparent and
-reproducible analyses.
 
 ``` text
 multimodal-measurement-reliability/
@@ -77,6 +83,8 @@ multimodal-measurement-reliability/
 │       ├── qc/
 │       └── metadata/
 ├── figures/
+├── methods_overview.md
+├── results_summary.md
 ├── environment.yml
 ├── CITATION.cff
 ├── LICENSE
@@ -85,50 +93,73 @@ multimodal-measurement-reliability/
 
 ## Analytical Workflow
 
-The analysis is organized into three sequential stages:
+### 1. Reliability pipeline
 
-1.  **Reliability estimation** using ICC, REML, bootstrap confidence
-    intervals, optimization diagnostics, and leave-one-subject-out
-    sensitivity analyses.
-2.  **Group-level analyses** evaluating behavioral, EEG, and fMRI
-    experimental effects using complementary statistical approaches.
-3.  **Cross-modal integration**, where participant-level associations
-    are interpreted together with empirical measurement reliability and
-    attenuation due to measurement error.
+`01_reliability_pipeline.ipynb` implements the harmonized reliability
+analysis for behavioral, EEG, and fMRI measures using the common REML
+variance-component framework. It includes:
 
-This sequence ensures that multimodal associations are interpreted only
-after the measurement properties of each modality have been established.
+-   single-run reliability;
+-   model-implied three-run-average reliability;
+-   2,000 participant-level REML bootstrap resamples;
+-   leave-one-subject-out sensitivity analyses;
+-   convergence and boundary diagnostics;
+-   complementary behavioral ICC(A,1) and ICC(A,3).
+
+The implementation internally rescales outcomes before REML optimization
+and transforms estimated variance components back to the original units,
+making reliability estimation invariant to outcome scale.
+
+### 2. Multimodal results
+
+`02_multimodal_results.ipynb` integrates:
+
+-   behavioral and neural group-level analyses;
+-   harmonized reliability results;
+-   robustness and sensitivity analyses;
+-   16 primary cross-modal Spearman correlations with bootstrap
+    confidence intervals and BH-FDR correction;
+-   attenuation analyses using model-implied three-run-average REML
+    reliability estimates.
 
 ## Key Findings
 
--   Behavioral measures demonstrated high reliability across repeated
-    task runs.
--   EEG measures showed positive but uncertain reliability.
--   Run-level fMRI ROI measures exhibited effectively zero detectable
-    between-participant reliability.
--   Group-level effects and measurement reliability represented distinct
-    properties of the data.
--   Cross-modal associations should be interpreted together with
-    empirical estimates of measurement reliability rather than in
-    isolation.
+Under the present measurement and analytical conditions:
+
+-   the evaluated behavioral measures showed high participant-level
+    reliability, with model-implied three-run-average REML estimates
+    ranging from **.928 to .985**;
+-   ERP reliability was positive but component-dependent: **N2 = .481**
+    and **P3 = .658** for three-run averages;
+-   the selected preSMA and rIFG task-fMRI ROI measures showed **no
+    detectable stable between-participant variance under the common REML
+    framework**;
+-   at the group level, the N2 NoGo--Go effect survived correction for
+    multiple comparisons, whereas the P3 and primary fMRI effects did
+    not;
+-   none of the **16 primary cross-modal associations** survived BH-FDR
+    correction;
+-   attenuation correction was meaningful for behavioral--EEG
+    associations but not for associations involving the boundary-level
+    fMRI reliability estimates.
+
+These findings characterize the **evaluated measures under the present
+measurement and analytical conditions** and should not be interpreted as
+evidence of intrinsic reliability differences among behavioral, EEG, and
+fMRI modalities. Measurement reliability constrains the interpretation
+of cross-modal associations but does not by itself explain the absence
+of reproducible associations.
 
 ## Repository Outputs
 
-The repository intentionally preserves the complete analytical record of
-the project.
+Generated outputs include machine-readable statistical tables,
+quality-control and diagnostic outputs, metadata, and publication
+figures. Outputs are generated programmatically by the notebooks.
 
-Generated outputs include:
+For concise methodological and numerical summaries, see:
 
--   publication-ready result tables;
--   machine-readable statistical outputs;
--   quality-control reports;
--   provenance and metadata files;
--   publication-quality figures.
-
-These outputs are intended to support reproducibility, independent
-verification, and downstream reuse. All outputs are generated
-automatically by the notebooks; no exported tables or figures are edited
-manually.
+-   `methods_overview.md`
+-   `results_summary.md`
 
 ## Getting Started
 
@@ -137,7 +168,7 @@ manually.
 -   Python 3.11
 -   Conda or Miniconda
 
-All dependencies are specified in `environment.yml`.
+Dependencies are specified in `environment.yml`.
 
 ### Installation
 
@@ -151,17 +182,12 @@ conda activate multimodal-measurement-reliability
 
 ### Run the analyses
 
-Execute the notebooks in the following order:
+Execute the notebooks in this order:
 
 1.  `01_reliability_pipeline.ipynb`
 2.  `02_multimodal_results.ipynb`
 
-All tables, figures, metadata, and quality-control reports are generated
-automatically during execution.
-
-This repository is intended both as a companion to the associated
-manuscript and as a reusable reference implementation for transparent
-and reproducible multimodal data analysis.
+## Citation and License
 
 For citation information, see `CITATION.cff`. Licensing information is
 provided in `LICENSE`.

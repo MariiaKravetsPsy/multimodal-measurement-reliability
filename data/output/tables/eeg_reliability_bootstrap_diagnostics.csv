@@ -1,3 +1,3 @@
 measure,n_expected,n_successful,n_boundary,minimum_converged_starts,maximum_objective_difference,n_failed,boundary_proportion
-N2_NoGo_minus_Go,2000,2000,3,4,4.773214214992549e-06,0,0.0015
-P3_NoGo_minus_Go,2000,2000,1,4,1.5886260342767855e-06,0,0.0005
+N2_NoGo_minus_Go,2000,2000,24,4,1.4602253884277161e-05,0,0.012
+P3_NoGo_minus_Go,2000,2000,0,4,6.273765507103235e-09,0,0.0

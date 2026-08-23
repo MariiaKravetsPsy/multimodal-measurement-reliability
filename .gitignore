@@ -31,3 +31,7 @@ htmlcov/
 
 # Windows
 Thumbs.db
+
+.DS_Store
+__MACOSX/
+.ipynb_checkpoints/
